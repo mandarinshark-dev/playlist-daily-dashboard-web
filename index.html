@@ -105,6 +105,7 @@
   .segmented button.active { background: var(--accent-soft); color: var(--accent-dark); }
 
   .charts { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .charts.charts-single { grid-template-columns: 1fr; }
   .chart-card { padding: 18px 20px; }
   .chart-box { width: 100%; min-height: 210px; }
   .chart-box svg { width: 100%; height: auto; display: block; }
@@ -132,6 +133,7 @@
   .rank.top2 { background: #eceff2; color: #64748b; }
   .rank.top3 { background: #fbe9df; color: #b0653a; }
   .playlist-name { font-weight: 600; color: var(--text); }
+  .account-summary-name { font-weight: 700; color: var(--text); }
   .account-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-dark); font-size: 11px; font-weight: 600; }
   .account-tag.kugou { background: #fff1e6; color: #c25e12; border: 1px solid #ffd5b8; }
   .kugou-badge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 5px; background: #fff1e6; color: #c25e12; border: 1px solid #ffd5b8; font-size: 10px; font-weight: 700; vertical-align: middle; }
@@ -521,7 +523,7 @@
     </div>
   </section>
 
-  <section data-page-node-id="xEtgYv0KaRHnpN6UBe6DDD" class="charts">
+  <section data-page-node-id="xEtgYv0KaRHnpN6UBe6DDD" class="charts charts-single">
     <div data-page-node-id="5wln8cMA03rf0jUYtToHxB" class="card chart-card">
       <div data-page-node-id="D8Z1Oi7m1gF7ngYOO7RSwX" class="section-head">
         <div data-page-node-id="E99JYylrEESdemvkpXHDVX">
@@ -530,17 +532,7 @@
         </div>
       </div>
       <div data-page-node-id="5qfXUy89mAaYQt0XhaqGSM" class="chart-box" id="dr-trendChart"></div>
-      <div data-page-node-id="OxnotumHybDYUc2lQ8qDSx" class="chart-note"><!--pnid:WT6NDzR3MZyDvPmu9MuBgk-->纵轴为每日播放量合计，数据来自已导入的每日记录</div>
-    </div>
-    <div data-page-node-id="eb4puHgAVWWwYlkHMtJdXA" class="card chart-card">
-      <div data-page-node-id="QznsrCTdVtNNFEumE1kNlK" class="section-head">
-        <div data-page-node-id="2K6cQWmF1ZHgwq7bhQozhU">
-          <h2 data-page-node-id="xmZ3RiLBCwOezYoWb1M38r" class="section-title"><!--pnid:RCcvh4EvBlGUJEIj7z9PMk-->账号播放量对比</h2>
-          <p data-page-node-id="YsNycNROo1U01ajDy8YGZy" class="section-desc" data-sp-bindable="database" data-sp-database-id="k0RBqhVUMsQTy8vgcnty34" id="dr-barDesc"><!--pnid:ln6gt2ZsdV8ZBjwjNdk3be-->所选日期各账号表现</p>
-        </div>
-      </div>
-      <div data-page-node-id="zFE1pnxXTPBfRaj3hq4F33" class="chart-box" id="dr-accountChart"></div>
-      <div data-page-node-id="eBfLjGj8AMtu4lZJiS9Oib" class="chart-note"><!--pnid:XqVEgr37y0Rpi5GlYiKXle-->仅统计所选日期内有播放记录的账号</div>
+      <div data-page-node-id="OxnotumHybDYUc2lQ8qDSx" class="chart-note"><!--pnid:WT6NDzR3MZyDvPmu9MuBgk-->纵轴为每日播放量合计，数据来自已导入的每日记录；各达人账号明细见下方「账号汇总」</div>
     </div>
   </section>
 
@@ -1411,7 +1403,7 @@
       var rangeSum = 0;
       windowDates.forEach(function (d) { rangeSum += g.byDate[d] || 0; });
       items.push({
-        key: a, account: a, name: '歌单合计', platform: g.platform,
+        key: a, account: a, name: a, platform: g.platform,
         daily: daily, prev: last, delta: delta, growth: growth,
         rangeSum: rangeSum, cumulative: rangeSum,
         playlistCount: Object.keys(g.names).length
@@ -1438,7 +1430,8 @@
     el('tableBody').innerHTML = '';
     el('emptyState').classList.remove('hidden');
     el('trendChart').innerHTML = '';
-    el('accountChart').innerHTML = '';
+    var accBox = el('accountChart');
+    if (accBox) accBox.innerHTML = '';
     setText('kpiTotal', '0');
     setText('kpiDelta', '0');
     setText('kpiCount', '0');
@@ -1544,7 +1537,7 @@
       if (c.left) th.className = 'left';
       if (c.key === 'platform') th.className += ' plat';
       if (state.sortKey === c.key) th.className += ' sorted';
-      th.textContent = c.label;
+      th.textContent = (state.mode === 'account' && c.key === 'name') ? '账号' : c.label;
       if (state.sortable === false && !c.sortable) {
         th.style.cursor = 'default';
       } else if (c.sortable) {
@@ -1585,18 +1578,35 @@
       mark(rk); cRank.appendChild(rk);
 
       var cName = cell('name', 'left');
-      var nm = document.createElement('span');
-      nm.className = 'playlist-name playlist-link';
-      nm.textContent = it.name;
-      nm.title = '点击查看歌单详情';
-      (function (info) {
-        nm.addEventListener('click', function (e) {
-          if (e && e.stopPropagation) e.stopPropagation();
-          window.__openPlaylistDetail(info, DETAIL_SOURCE);
-        });
-      })({ name: it.name, platform: it.platform, account: it.account, genre: it.genre });
-      mark(nm); cName.appendChild(nm);
-      if (state.mode !== 'account') {
+      if (state.mode === 'account') {
+        var an = document.createElement('span');
+        an.className = 'account-summary-name';
+        an.textContent = it.account || '未标注账号';
+        mark(an); cName.appendChild(an);
+        var accPlat = it.platform || (isKg ? 'kugou' : 'qq');
+        var accPt = document.createElement('span');
+        accPt.className = 'platform-tag' + (accPlat === 'kugou' ? ' kugou' : '');
+        accPt.style.marginLeft = '8px';
+        accPt.textContent = accPlat === 'kugou' ? '酷狗' : 'Q音';
+        mark(accPt); cName.appendChild(accPt);
+        var cnt = document.createElement('span');
+        cnt.style.color = 'var(--faint)';
+        cnt.style.fontSize = '11px';
+        cnt.style.marginLeft = '8px';
+        cnt.textContent = it.playlistCount + ' 个歌单';
+        mark(cnt); cName.appendChild(cnt);
+      } else {
+        var nm = document.createElement('span');
+        nm.className = 'playlist-name playlist-link';
+        nm.textContent = it.name;
+        nm.title = '点击查看歌单详情';
+        (function (info) {
+          nm.addEventListener('click', function (e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            window.__openPlaylistDetail(info, DETAIL_SOURCE);
+          });
+        })({ name: it.name, platform: it.platform, account: it.account, genre: it.genre });
+        mark(nm); cName.appendChild(nm);
         var cGenre = cell('genre', 'left');
         if (it.genre) {
           var gt = document.createElement('span');
@@ -1605,21 +1615,6 @@
           gt.textContent = it.genre;
           mark(gt); cGenre.appendChild(gt);
         }
-      }
-
-      if (state.mode === 'account') {
-        var cnt = document.createElement('span');
-        cnt.style.color = 'var(--faint)';
-        cnt.style.fontSize = '11px';
-        cnt.style.marginLeft = '8px';
-        cnt.textContent = it.playlistCount + ' 个歌单';
-        mark(cnt); cName.appendChild(cnt);
-      }
-      if (state.mode === 'account' && isKg) {
-        var kgTag = document.createElement('span');
-        kgTag.className = 'kugou-badge';
-        kgTag.textContent = '酷狗音乐';
-        mark(kgTag); cName.appendChild(kgTag);
       }
 
       if (state.mode !== 'account') {
@@ -1778,6 +1773,7 @@
     var entries = Object.keys(map).map(function (a) { return { a: a, v: map[a] }; })
       .sort(function (x, y) { return y.v - x.v; });
     var box = el('accountChart');
+    if (!box) return;
     box.innerHTML = '';
     if (!entries.length) return;
     var colors = ['#19a86a', '#38bdf8', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6'];
@@ -2344,7 +2340,7 @@
       var rangeSum = 0;
       windowDates.forEach(function (d) { rangeSum += g.byDate[d] || 0; });
       items.push({
-        key: a, account: a, name: '歌单合计', platform: g.platform,
+        key: a, account: a, name: a, platform: g.platform,
         daily: daily, prev: last, delta: delta, growth: growth,
         rangeSum: rangeSum, cumulative: rangeSum,
         playlistCount: Object.keys(g.names).length
@@ -2371,7 +2367,8 @@
     el('tableBody').innerHTML = '';
     el('emptyState').classList.remove('hidden');
     el('trendChart').innerHTML = '';
-    el('accountChart').innerHTML = '';
+    var accBox = el('accountChart');
+    if (accBox) accBox.innerHTML = '';
     setText('kpiTotal', '0');
     setText('kpiDelta', '0');
     setText('kpiCount', '0');
@@ -2477,7 +2474,7 @@
       if (c.left) th.className = 'left';
       if (c.key === 'platform') th.className += ' plat';
       if (state.sortKey === c.key) th.className += ' sorted';
-      th.textContent = c.label;
+      th.textContent = (state.mode === 'account' && c.key === 'name') ? '账号' : c.label;
       if (state.sortable === false && !c.sortable) {
         th.style.cursor = 'default';
       } else if (c.sortable) {
@@ -2518,18 +2515,35 @@
       mark(rk); cRank.appendChild(rk);
 
       var cName = cell('name', 'left');
-      var nm = document.createElement('span');
-      nm.className = 'playlist-name playlist-link';
-      nm.textContent = it.name;
-      nm.title = '点击查看歌单详情';
-      (function (info) {
-        nm.addEventListener('click', function (e) {
-          if (e && e.stopPropagation) e.stopPropagation();
-          window.__openPlaylistDetail(info, DETAIL_SOURCE);
-        });
-      })({ name: it.name, platform: it.platform, account: it.account, genre: it.genre });
-      mark(nm); cName.appendChild(nm);
-      if (state.mode !== 'account') {
+      if (state.mode === 'account') {
+        var an = document.createElement('span');
+        an.className = 'account-summary-name';
+        an.textContent = it.account || '未标注账号';
+        mark(an); cName.appendChild(an);
+        var accPlat = it.platform || (isKg ? 'kugou' : 'qq');
+        var accPt = document.createElement('span');
+        accPt.className = 'platform-tag' + (accPlat === 'kugou' ? ' kugou' : '');
+        accPt.style.marginLeft = '8px';
+        accPt.textContent = accPlat === 'kugou' ? '酷狗' : 'Q音';
+        mark(accPt); cName.appendChild(accPt);
+        var cnt = document.createElement('span');
+        cnt.style.color = 'var(--faint)';
+        cnt.style.fontSize = '11px';
+        cnt.style.marginLeft = '8px';
+        cnt.textContent = it.playlistCount + ' 个歌单';
+        mark(cnt); cName.appendChild(cnt);
+      } else {
+        var nm = document.createElement('span');
+        nm.className = 'playlist-name playlist-link';
+        nm.textContent = it.name;
+        nm.title = '点击查看歌单详情';
+        (function (info) {
+          nm.addEventListener('click', function (e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            window.__openPlaylistDetail(info, DETAIL_SOURCE);
+          });
+        })({ name: it.name, platform: it.platform, account: it.account, genre: it.genre });
+        mark(nm); cName.appendChild(nm);
         var cGenre = cell('genre', 'left');
         if (it.genre) {
           var gt = document.createElement('span');
@@ -2538,21 +2552,6 @@
           gt.textContent = it.genre;
           mark(gt); cGenre.appendChild(gt);
         }
-      }
-
-      if (state.mode === 'account') {
-        var cnt = document.createElement('span');
-        cnt.style.color = 'var(--faint)';
-        cnt.style.fontSize = '11px';
-        cnt.style.marginLeft = '8px';
-        cnt.textContent = it.playlistCount + ' 个歌单';
-        mark(cnt); cName.appendChild(cnt);
-      }
-      if (state.mode === 'account' && isKg) {
-        var kgTag = document.createElement('span');
-        kgTag.className = 'kugou-badge';
-        kgTag.textContent = '酷狗音乐';
-        mark(kgTag); cName.appendChild(kgTag);
       }
 
       if (state.mode !== 'account') {
@@ -2711,6 +2710,7 @@
     var entries = Object.keys(map).map(function (a) { return { a: a, v: map[a] }; })
       .sort(function (x, y) { return y.v - x.v; });
     var box = el('accountChart');
+    if (!box) return;
     box.innerHTML = '';
     if (!entries.length) return;
     var colors = ['#19a86a', '#38bdf8', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6'];
