@@ -189,6 +189,44 @@
   .tab-panel .app { padding-top: 20px; }
   .tab-panel .topbar { justify-content: flex-end; margin-bottom: 14px; }
 
+  /* 新歌单发现页 */
+  .disc-note { margin-bottom: 16px; padding: 12px 16px; border-radius: 11px; background: #f0f8f3; border: 1px solid #cfe9da; color: #2b624a; font-size: 12.5px; line-height: 1.65; }
+  .disc-note strong { color: #126845; }
+  .disc-note code { background: #e1f1e8; padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+  .disc-tag { display: inline-block; padding: 1px 7px; border-radius: 5px; background: #ffe8c2; color: #9a5b00; font-weight: 800; font-size: 11px; margin-right: 7px; }
+  .disc-kpi-value { font-size: 25px; }
+  .disc-kpi-highlight { color: var(--accent-dark); }
+  .disc-kpi-split { font-size: 21px; }
+  .disc-kpi-split small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  .disc-toolbar-right { margin-left: auto; display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+  .disc-toolbar-right .btn { padding: 8px 14px; }
+  .disc-check { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); padding-bottom: 9px; cursor: pointer; white-space: nowrap; }
+  .disc-check input { accent-color: var(--accent); width: 15px; height: 15px; }
+  .disc-play { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent-dark); font-size: 14px; }
+  .disc-new { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; background: #fff0d8; border: 1px solid #ffd9a3; color: #b56a00; font-size: 10px; font-weight: 800; vertical-align: middle; }
+  .disc-source { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #f1f5f3; color: var(--muted); font-size: 11px; font-weight: 600; }
+  .disc-add { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-dark); padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s; white-space: nowrap; }
+  .disc-add:hover { background: var(--accent); color: #fff; }
+  .disc-add.done { background: #f0f4f1; border-color: var(--border); color: var(--muted); cursor: default; }
+  .disc-modal-mask { position: fixed; inset: 0; background: rgba(20, 35, 28, .46); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 10000; }
+  .disc-modal { width: 100%; max-width: 470px; background: var(--surface); border-radius: 16px; box-shadow: 0 20px 60px rgba(20, 35, 28, .22); overflow: hidden; }
+  .disc-modal-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .disc-modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+  .disc-modal-sub { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+  .disc-modal-close { border: 0; background: transparent; color: var(--faint); font-size: 21px; line-height: 1; cursor: pointer; padding: 1px 5px; }
+  .disc-modal-close:hover { color: var(--text); }
+  .disc-modal-body { padding: 18px 22px; }
+  .disc-modal-card { padding: 12px 14px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); }
+  .disc-modal-name { font-weight: 700; font-size: 14px; line-height: 1.5; }
+  .disc-modal-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; align-items: center; font-size: 12px; color: var(--muted); }
+  .disc-modal-flow { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: #f0f8f3; border: 1px solid #cfe9da; color: #2b624a; font-size: 12px; line-height: 1.75; }
+  .disc-modal-flow strong { color: #126845; }
+  .disc-modal-foot { padding: 14px 22px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+  .disc-link { font-weight: 600; color: var(--text); cursor: pointer; }
+  .disc-link:hover { color: var(--accent-dark); text-decoration: underline; }
+  .disc-legend { display: flex; gap: 14px; align-items: center; font-size: 11px; color: var(--faint); flex-wrap: wrap; }
+  .disc-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1b2a24; color: #fff; padding: 10px 18px; border-radius: 9px; font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); z-index: 9999; }
+
   .detail-view[data-theme="qq"] {
     --accent: #19a86a; --accent-soft: #e6f6ee; --accent-dark: #128454;
     --brand-from: #1fc47c; --brand-to: #0e8f5a; --brand-shadow: rgba(25, 168, 106, .22);
@@ -300,6 +338,7 @@
 <nav data-page-node-id="YY4l693YXCGz6ygipUazkF" class="tabbar" role="tablist">
   <button data-page-node-id="kjadOEf2hZngCVATAnE5q5" class="tab-btn active" data-tab="own" role="tab" type="button"><!--pnid:78ejTBRNHl6K0c0bTHFk5O-->自有歌单账号数据看板</button>
   <button data-page-node-id="Fw7IQ4CczoQimbwZ5o8bP2" class="tab-btn" data-tab="talent" role="tab" type="button"><!--pnid:HHxoIyvvexOSDnpvp0BsCM-->达人歌单数据看板</button>
+  <button class="tab-btn" data-tab="discover" role="tab" type="button">新歌单发现</button>
 </nav>
 <section data-page-node-id="gxsjy4wFt7j7t3RvIGW5mI" class="tab-panel" id="tab-own" role="tabpanel">
 <div data-page-node-id="Lcbfx44OI4oLfIJxWCDy3X" class="app">
@@ -665,6 +704,130 @@
       </div>
     </div>
   </section>
+</div>
+</section>
+<section class="tab-panel hidden" id="tab-discover" role="tabpanel">
+<div class="app">
+  <div class="topbar">
+    <div class="top-actions">
+      <span class="pill flat" id="dc-batchBadge">正在加载发现数据…</span>
+    </div>
+  </div>
+
+  <div class="disc-note">
+    <span class="disc-tag">自动发现</span><strong>新歌单发现</strong>：每天凌晨 04:30 随主采集随机抽样 Q 音 / 酷狗站内歌单，与现有达人库去重后，筛出估算日播 ≥10 万的高潜歌单。酷狗按 <code>play_count ÷ 3</code> 估算，Q 音按「累计 ÷ 上架天数」初筛、两日快照差分复核。点击「加入达人监控」后，下次云端采集自动纳入达人看板。
+  </div>
+
+  <section class="kpis">
+    <div class="card kpi">
+      <div class="kpi-label">本次发现（≥10 万/日）</div>
+      <div class="kpi-value disc-kpi-value disc-kpi-highlight" id="dc-kpiHit">--</div>
+      <div class="kpi-foot" id="dc-kpiHitFoot">不在达人库中的陌生歌单</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-label">近 30 天新建</div>
+      <div class="kpi-value disc-kpi-value" id="dc-kpiNew">--</div>
+      <div class="kpi-foot">高潜新歌单，优先关注</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-label">平台分布</div>
+      <div class="kpi-value disc-kpi-split" id="dc-kpiPlat">--</div>
+      <div class="kpi-foot">酷狗关键词抽样 / Q 音广场抽样</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-label">最高估算日播</div>
+      <div class="kpi-value disc-kpi-value" id="dc-kpiMax">--</div>
+      <div class="kpi-foot">单点估算，正式纳入后以差分复核为准</div>
+    </div>
+  </section>
+
+  <section class="card toolbar">
+    <div class="field">
+      <label for="dc-batchSelect">发现批次</label>
+      <select id="dc-batchSelect"><option value="ALL">全部批次</option></select>
+    </div>
+    <div class="field">
+      <label for="dc-platform">平台</label>
+      <select id="dc-platform"><option value="ALL">全部平台</option><option value="kugou">酷狗</option><option value="qq">Q 音</option></select>
+    </div>
+    <div class="field">
+      <label for="dc-threshold">估算日播</label>
+      <select id="dc-threshold"><option value="100000">≥ 10 万</option><option value="200000">≥ 20 万</option><option value="500000">≥ 50 万</option></select>
+    </div>
+    <div class="field">
+      <label for="dc-genre">歌单类型</label>
+      <select id="dc-genre"><option value="ALL">全部类型</option></select>
+    </div>
+    <label class="disc-check"><input type="checkbox" id="dc-onlyNew">只看近 30 天新建</label>
+    <div class="disc-toolbar-right">
+      <div class="field grow">
+        <label for="dc-search">搜索歌单 / 达人</label>
+        <input type="text" id="dc-search" placeholder="输入关键词筛选">
+      </div>
+      <button class="btn btn-primary" id="dc-refreshBtn" type="button">↻ 换一批</button>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-head">
+      <div>
+        <h2 class="section-title">高潜新歌单候选</h2>
+        <p class="section-desc" id="dc-tableDesc">正在加载…</p>
+      </div>
+      <div class="disc-legend">
+        <span>NEW = 30 天内新建</span>
+        <span>估算日播 ±10%（酷狗）/ 历史日均（Q 音）· 差分复核后为实测</span>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="left">歌单 / 维度</th>
+            <th class="left">达人 / 账号</th>
+            <th>估算日播</th>
+            <th>累计播放量</th>
+            <th>创建时间</th>
+            <th>上架天数</th>
+            <th class="plat">平台</th>
+            <th>歌单类型</th>
+            <th class="left">发现来源</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="dc-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="disc-modal-mask hidden" id="dc-modalMask" role="dialog" aria-modal="true" aria-labelledby="dc-modalTitle">
+    <div class="disc-modal">
+      <div class="disc-modal-head">
+        <div>
+          <h3 class="disc-modal-title" id="dc-modalTitle">加入达人歌单监控</h3>
+          <p class="disc-modal-sub">加入后每天凌晨 04:30 自动采集播放量</p>
+        </div>
+        <button class="disc-modal-close" id="dc-modalClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="disc-modal-body">
+        <div class="disc-modal-card">
+          <div class="disc-modal-name" id="dc-modalName"></div>
+          <div class="disc-modal-meta" id="dc-modalMeta"></div>
+        </div>
+        <div class="disc-modal-flow">
+          <strong>加入后的流程</strong><br>
+          1. 提交加入申请，下次云端采集（04:30 / 05:30）自动写入达人监控配置并建立首日累计播放量基线；<br>
+          2. 再下一次采集产出第一条日播差分，之后每天自动更新到「达人歌单数据看板」；<br>
+          3. 本页估算日播仅作筛选参考，正式数据以两日快照差分为准。
+        </div>
+      </div>
+      <div class="disc-modal-foot">
+        <button class="btn" id="dc-modalCancel" type="button">取消</button>
+        <button class="btn btn-primary" id="dc-modalConfirm" type="button">确认加入</button>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
 <section data-page-node-id="mChBgCJkh8tUoqKQ4vdKVu" aria-label="歌单详情" class="detail-view" id="detailView" style="display:none" role="region">
@@ -2968,11 +3131,290 @@
   init();
 })();
 </script>
+<script>
+(function () {
+  'use strict';
+  var cfg = window.__CLOUD_CONFIG__ || {};
+  var allRows = [], rows = [], batches = [], batchIdx = 0, sliceIdx = 0, sliceSize = 15;
+  var pendingRow = null, toastTimer = null, loaded = false;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n || 0).toLocaleString('zh-CN'); }
+  function wan(n) { return n >= 10000 ? (n / 10000).toFixed(1) + ' 万' : fmt(n); }
+  function ageOf(s) {
+    if (!s) return 99999;
+    var p = String(s).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return Math.max(1, Math.round((Date.now() - d.getTime()) / 86400000));
+  }
+  function toast(msg) {
+    var t = document.querySelector('.disc-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'disc-toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2800);
+  }
+  function normalized(r) {
+    return {
+      id: r.id, name: r.playlist_name || '', creator: r.creator || '',
+      platform: r.platform, daily: Number(r.estimated_daily_play || 0),
+      total: Number(r.cumulative_play || 0), created: r.created_date || '',
+      age: r.age_days != null ? Number(r.age_days) : ageOf(r.created_date),
+      genre: r.genre || '其他', source: r.source || '',
+      verified: !!r.delta_verified, status: r.status || 'pending',
+      url: r.url || '', batch: r.found_date || ''
+    };
+  }
+  function load() {
+    if (loaded || !cfg.url || !cfg.anonKey) {
+      if (!cfg.url || !cfg.anonKey) $('dc-tableDesc').textContent = '云端配置未就绪，请检查 cloud-config.js';
+      return Promise.resolve();
+    }
+    loaded = true;
+    var cols = 'id,found_date,platform,playlist_name,creator,estimated_daily_play,cumulative_play,created_date,age_days,genre,source,delta_verified,status,url';
+    var url = cfg.url.replace(/\/$/, '') + '/rest/v1/discovered_playlists?select=' + cols +
+      '&order=estimated_daily_play.desc&limit=1000';
+    return fetch(url, { headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey } })
+      .then(function (resp) { if (!resp.ok) throw new Error('HTTP ' + resp.status); return resp.json(); })
+      .then(function (data) {
+        allRows = (data || []).map(normalized);
+        batches = [];
+        allRows.forEach(function (r) { if (batches.indexOf(r.batch) < 0) batches.push(r.batch); });
+        batches.sort(function (a, b) { return b.localeCompare(a); });
+        var bs = $('dc-batchSelect');
+        batches.forEach(function (b) {
+          var o = document.createElement('option'); o.value = b; o.textContent = b + ' 批次'; bs.appendChild(o);
+        });
+        if (batches.length) bs.value = batches[0];
+        var gs = $('dc-genre'), genres = [];
+        allRows.forEach(function (r) { if (genres.indexOf(r.genre) < 0) genres.push(r.genre); });
+        genres.sort();
+        genres.forEach(function (g) {
+          var o = document.createElement('option'); o.value = g; o.textContent = g; gs.appendChild(o);
+        });
+        $('dc-batchBadge').textContent = '最新批次 ' + (batches[0] || '--') + ' · 共 ' + allRows.length + ' 条候选';
+        applyBatch();
+        render();
+      })
+      .catch(function (err) {
+        loaded = false;
+        $('dc-batchBadge').textContent = '数据加载失败';
+        $('dc-tableDesc').textContent = '加载失败：' + err.message;
+        toast('发现数据加载失败：' + err.message);
+      });
+  }
+  function applyBatch() {
+    var b = $('dc-batchSelect').value;
+    rows = (b === 'ALL' ? allRows : allRows.filter(function (r) { return r.batch === b; }));
+    sliceIdx = 0;
+  }
+  function filtered() {
+    var plat = $('dc-platform').value, th = Number($('dc-threshold').value);
+    var genre = $('dc-genre').value, onlyNew = $('dc-onlyNew').checked;
+    var kw = ($('dc-search').value || '').trim().toLowerCase();
+    return rows.filter(function (r) {
+      if (plat !== 'ALL' && r.platform !== plat) return false;
+      if (r.daily < th) return false;
+      if (genre !== 'ALL' && r.genre !== genre) return false;
+      if (onlyNew && r.age > 30) return false;
+      if (kw && (r.name + ' ' + r.creator).toLowerCase().indexOf(kw) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return b.daily - a.daily; });
+  }
+  function render() {
+    var list = filtered();
+    var allHit = rows.filter(function (r) { return r.daily >= 100000; });
+    var newCnt = allHit.filter(function (r) { return r.age <= 30; }).length;
+    var kg = allHit.filter(function (r) { return r.platform === 'kugou'; }).length;
+    var qq = allHit.length - kg;
+    $('dc-kpiHit').textContent = fmt(allHit.length);
+    $('dc-kpiNew').textContent = fmt(newCnt);
+    $('dc-kpiPlat').innerHTML = '酷狗 ' + kg + '<small>/ Q 音 ' + qq + '</small>';
+    $('dc-kpiMax').textContent = wan(Math.max.apply(null, allHit.map(function (r) { return r.daily; }).concat([0])));
+    $('dc-tableDesc').textContent = '当前显示 ' + list.length + ' 条 · 按估算日播从高到低';
+    var tb = $('dc-tbody');
+    tb.innerHTML = '';
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="11" class="empty">' +
+        (allRows.length ? '没有符合条件的候选歌单，试试放宽筛选条件' : '暂无发现候选，明早 04:30 自动采集后更新') +
+        '</td></tr>';
+      return;
+    }
+    var view = list;
+    if (list.length > sliceSize) {
+      var start = (sliceIdx * sliceSize) % list.length;
+      view = [];
+      for (var k = 0; k < Math.min(sliceSize, list.length); k++) view.push(list[(start + k) % list.length]);
+      $('dc-tableDesc').textContent = '第 ' + (sliceIdx + 1) + ' 批 · 显示 ' + view.length + ' / ' + list.length + ' 条 · 按估算日播从高到低';
+    }
+    view.forEach(function (r, idx) {
+      var tr = document.createElement('tr');
+      if (r.platform === 'kugou') tr.className = 'kugou-row';
+      function cell(cls, text) {
+        var td = document.createElement('td');
+        if (cls) td.className = cls;
+        if (text !== undefined) td.textContent = text;
+        tr.appendChild(td);
+        return td;
+      }
+      var cRank = cell('', '');
+      var rk = document.createElement('span');
+      rk.className = 'rank' + (idx < 3 ? ' top' + (idx + 1) : '');
+      rk.textContent = idx + 1;
+      cRank.appendChild(rk);
+
+      var cName = cell('left');
+      var nm = document.createElement('span');
+      nm.className = 'disc-link';
+      nm.textContent = r.name;
+      nm.addEventListener('click', function () {
+        if (r.url) window.open(r.url, '_blank', 'noopener,noreferrer');
+        else toast('该歌单暂无直达链接');
+      });
+      cName.appendChild(nm);
+      if (r.age <= 30) {
+        var nb = document.createElement('span');
+        nb.className = 'disc-new';
+        nb.textContent = 'NEW';
+        cName.appendChild(nb);
+      }
+
+      cell('left', r.creator || '—');
+      var cPlay = cell('');
+      var pl = document.createElement('span');
+      pl.className = 'disc-play';
+      pl.textContent = wan(r.daily) + (r.verified ? ' ✓' : '');
+      pl.title = r.verified ? '累计播放差分实测日播' :
+        (r.platform === 'kugou' ? '酷狗近 3 日播放 ÷ 3 估算' : '累计播放 ÷ 上架天数 估算');
+      cPlay.appendChild(pl);
+      cell('num', wan(r.total));
+      cell('num', r.created || '—');
+      cell('num', r.age + ' 天');
+      var cPlat = cell('plat');
+      var pt = document.createElement('span');
+      pt.className = 'platform-tag' + (r.platform === 'kugou' ? ' kugou' : '');
+      pt.textContent = r.platform === 'kugou' ? '酷狗' : 'Q 音';
+      cPlat.appendChild(pt);
+      var cGenre = cell('');
+      var gt = document.createElement('span');
+      gt.className = 'genre-tag';
+      gt.setAttribute('data-g', r.genre);
+      gt.textContent = r.genre;
+      cGenre.appendChild(gt);
+      var cSrc = cell('left');
+      var sc = document.createElement('span');
+      sc.className = 'disc-source';
+      sc.textContent = r.source + (r.verified ? ' · 实测' : '');
+      cSrc.appendChild(sc);
+      var cAct = cell('');
+      var btn = document.createElement('button');
+      btn.className = 'disc-add' + (r.status !== 'pending' ? ' done' : '');
+      btn.type = 'button';
+      btn.textContent = r.status === 'added' ? '✓ 已加入' :
+        r.status === 'requested' ? '⏳ 待生效' : '＋ 加入达人监控';
+      btn.addEventListener('click', function () {
+        if (r.status !== 'pending') return;
+        openModal(r);
+      });
+      cAct.appendChild(btn);
+      tb.appendChild(tr);
+    });
+  }
+  ['dc-batchSelect', 'dc-platform', 'dc-threshold', 'dc-genre', 'dc-onlyNew'].forEach(function (id) {
+    $(id).addEventListener('change', function () { sliceIdx = 0; render(); });
+  });
+  $('dc-search').addEventListener('input', function () { sliceIdx = 0; render(); });
+  $('dc-refreshBtn').addEventListener('click', function () {
+    if (!allRows.length) { toast('暂无可切换的候选'); return; }
+    if (batches.length > 1) {
+      batchIdx = (batchIdx + 1) % batches.length;
+      $('dc-batchSelect').value = batches[batchIdx];
+      applyBatch();
+      render();
+      toast('已切换到 ' + batches[batchIdx] + ' 批次');
+    } else if (rows.length > sliceSize) {
+      sliceIdx++;
+      render();
+      toast('已换一批候选（当前批次 ' + rows.length + ' 条内轮换）');
+    } else {
+      toast('当前批次共 ' + rows.length + ' 条候选，已全部展示');
+    }
+  });
+  function openModal(r) {
+    pendingRow = r;
+    $('dc-modalName').textContent = r.name;
+    var meta = $('dc-modalMeta');
+    meta.innerHTML = '';
+    var pt = document.createElement('span');
+    pt.className = 'platform-tag' + (r.platform === 'kugou' ? ' kugou' : '');
+    pt.textContent = r.platform === 'kugou' ? '酷狗' : 'Q 音';
+    meta.appendChild(pt);
+    var info = document.createElement('span');
+    info.textContent = '达人：' + (r.creator || '—') + ' · 估算日播 ' + wan(r.daily) + ' · ' + r.genre;
+    meta.appendChild(info);
+    if (r.age <= 30) {
+      var nb = document.createElement('span');
+      nb.className = 'disc-new';
+      nb.textContent = 'NEW';
+      meta.appendChild(nb);
+    }
+    $('dc-modalMask').classList.remove('hidden');
+  }
+  function closeModal() {
+    $('dc-modalMask').classList.add('hidden');
+    pendingRow = null;
+  }
+  $('dc-modalClose').addEventListener('click', closeModal);
+  $('dc-modalCancel').addEventListener('click', closeModal);
+  $('dc-modalMask').addEventListener('click', function (e) {
+    if (e.target === $('dc-modalMask')) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('dc-modalMask').classList.contains('hidden')) closeModal();
+  });
+  $('dc-modalConfirm').addEventListener('click', function () {
+    if (!pendingRow) return;
+    var r = pendingRow;
+    var btn = $('dc-modalConfirm');
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+    var url = cfg.url.replace(/\/$/, '') + '/rest/v1/discovered_playlists?id=eq.' + encodeURIComponent(r.id);
+    fetch(url, {
+      method: 'PATCH',
+      headers: {
+        apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey,
+        'Content-Type': 'application/json', Prefer: 'return=representation'
+      },
+      body: JSON.stringify({ status: 'requested' })
+    }).then(function (resp) {
+      if (!resp.ok) return resp.text().then(function (t) { throw new Error('HTTP ' + resp.status + ' ' + t.slice(0, 120)); });
+      return resp.json();
+    }).then(function (data) {
+      if (!data || !data.length) throw new Error('状态未更新，可能已提交过');
+      r.status = 'requested';
+      closeModal();
+      render();
+      toast('已提交加入申请，下次云端采集自动纳入达人监控');
+    }).catch(function (err) {
+      toast('提交失败：' + err.message);
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = '确认加入';
+    });
+  });
+  window.__refreshDiscover = load;
+  load();
+})();
+</script>
 <script data-page-node-id="w0HBvsdi0VQyDNswYxtXVa" data-pnid-children="SUsjpDH4paFTT2Gnt2vcJb">
 (function () {
   'use strict';
   var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-  var panels = { own: document.getElementById('tab-own'), talent: document.getElementById('tab-talent') };
+  var panels = {
+    own: document.getElementById('tab-own'),
+    talent: document.getElementById('tab-talent'),
+    discover: document.getElementById('tab-discover')
+  };
   function activate(key) {
     if (window.__closePlaylistDetail) window.__closePlaylistDetail();
     btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === key); });
@@ -2987,6 +3429,7 @@
       if (e) e.style.display = '';
     });
     if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+    if (key === 'discover' && window.__refreshDiscover) window.__refreshDiscover();
     setTimeout(function () { window.dispatchEvent(new Event('dashboard-refresh-charts')); }, 40);
   }
   var chartResizeTimer = null;
@@ -2997,7 +3440,7 @@
   btns.forEach(function (b) {
     b.addEventListener('click', function () { activate(b.getAttribute('data-tab')); });
   });
-  activate(location.hash === '#talent' ? 'talent' : 'own');
+  activate(location.hash === '#talent' ? 'talent' : location.hash === '#discover' ? 'discover' : 'own');
 })();
 </script>
 </body>
