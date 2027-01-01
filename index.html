@@ -1338,7 +1338,7 @@
     db.query({
       databaseId: DATABASE_ID,
       sorts: [{ property: '日期', direction: 'ascending' }],
-      pageSize: 200,
+      pageSize: 1000,
       startCursor: startCursor
     }).then(function (res) {
       var batch = res.results || [];
@@ -2275,7 +2275,7 @@
     db.query({
       databaseId: DATABASE_ID,
       sorts: [{ property: '日期', direction: 'ascending' }],
-      pageSize: 200,
+      pageSize: 1000,
       startCursor: startCursor
     }).then(function (res) {
       var batch = res.results || [];
