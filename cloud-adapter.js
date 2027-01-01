@@ -52,6 +52,8 @@
     var offset = Number(opt.startCursor) || 0;
     var params = { select: COLS[table], limit: String(pageSize), offset: String(offset) };
     encodeFilter(opt.filter, params);
+    // 自有歌单主表只展示日播 >100，服务端过滤减少分页请求与传输量（达人表阈值仍为 >10）
+    if (table === 'playlist_daily') params.daily_play = 'gt.100';
     var sort = (opt.sorts || [])[0];
     if (sort && sort.property) {
       var scol = FIELDS[sort.property];
