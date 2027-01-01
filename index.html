@@ -901,7 +901,7 @@
     </section>
 
     <div class="seg-note" style="margin-top:16px;line-height:1.8">
-      明细说明：逐日差分独立存储（含 0 值日，不受主表「当日 &gt; 10」阈值影响），在线保留最近 45 天，本地保存完整历史。
+      明细说明：逐日差分独立存储（含 0 值日，不受主表阈值影响：自有歌单当日 &gt; 100、达人歌单当日 &gt; 10），在线保留最近 45 天，本地保存完整历史。
     </div>
   </div>
 </section>
@@ -1394,7 +1394,7 @@
       };
       rec.platform = rowPlatform(rec);
       return rec;
-    }).filter(function (r) { return r.date && r.name && r.daily > 10; });
+    }).filter(function (r) { return r.date && r.name && r.daily > 100; });
 
     state.dates = [];
     state.accounts = [];
