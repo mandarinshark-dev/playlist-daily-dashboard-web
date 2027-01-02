@@ -1330,24 +1330,14 @@
   }
 
   // ---------- 数据读取（分页拉全量） ----------
-  function loadAll(startCursor, acc, guard) {
-    acc = acc || [];
-    guard = guard || 0;
-    if (guard > 100) { applyRows(acc); return; }
+  function loadAll() {
     db.query({
       databaseId: DATABASE_ID,
       sorts: [{ property: '日期', direction: 'ascending' }],
       pageSize: 1000,
-      startCursor: startCursor
+      fetchAll: true
     }).then(function (res) {
-      var batch = res.results || [];
-      var merged = acc.concat(batch);
-      var next = res.nextCursor;
-      if (res.hasMore && next && next !== startCursor && batch.length) {
-        loadAll(next, merged, guard + 1);
-      } else {
-        applyRows(merged);
-      }
+      applyRows(res.results || []);
     }).catch(function (err) {
       console.error('[database] 数据加载失败:', err);
       state.loading = false;
@@ -2267,24 +2257,14 @@
   }
 
   // ---------- 数据读取（分页拉全量） ----------
-  function loadAll(startCursor, acc, guard) {
-    acc = acc || [];
-    guard = guard || 0;
-    if (guard > 100) { applyRows(acc); return; }
+  function loadAll() {
     db.query({
       databaseId: DATABASE_ID,
       sorts: [{ property: '日期', direction: 'ascending' }],
       pageSize: 1000,
-      startCursor: startCursor
+      fetchAll: true
     }).then(function (res) {
-      var batch = res.results || [];
-      var merged = acc.concat(batch);
-      var next = res.nextCursor;
-      if (res.hasMore && next && next !== startCursor && batch.length) {
-        loadAll(next, merged, guard + 1);
-      } else {
-        applyRows(merged);
-      }
+      applyRows(res.results || []);
     }).catch(function (err) {
       console.error('[database] 数据加载失败:', err);
       state.loading = false;
