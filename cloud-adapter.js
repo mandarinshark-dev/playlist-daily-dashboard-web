@@ -63,17 +63,43 @@
     } else {
       params.order = 'stat_date.asc';
     }
-    var url = cfg.url.replace(/\/$/, '') + '/rest/v1/' + table + '?' +
-      Object.keys(params).map(function (k) {
-        return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+    var base = cfg.url.replace(/\/$/, '') + '/rest/v1/' + table;
+    var baseHeaders = { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey };
+    function urlAt(off) {
+      var p = {};
+      Object.keys(params).forEach(function (k) { p[k] = params[k]; });
+      p.offset = String(off);
+      return base + '?' + Object.keys(p).map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]);
       }).join('&');
-    return fetch(url, {
-      headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey }
-    }).then(function (resp) {
-      if (!resp.ok) return resp.text().then(function (t) { throw new Error('Supabase 查询失败 ' + resp.status + ': ' + t.slice(0, 200)); });
-      return resp.json();
-    }).then(function (rows) {
-      var batch = (rows || []).map(toZh);
+    }
+    function req(off, extraHeaders) {
+      var headers = {};
+      Object.keys(baseHeaders).forEach(function (k) { headers[k] = baseHeaders[k]; });
+      if (extraHeaders) Object.keys(extraHeaders).forEach(function (k) { headers[k] = extraHeaders[k]; });
+      return fetch(urlAt(off), { headers: headers }).then(function (resp) {
+        if (!resp.ok) return resp.text().then(function (t) { throw new Error('Supabase 查询失败 ' + resp.status + ': ' + t.slice(0, 200)); });
+        var range = resp.headers.get('content-range');
+        return resp.json().then(function (rows) { return { rows: rows || [], range: range }; });
+      });
+    }
+    // 一次拿全量：先取首页并读 count，再并发拉剩余页，避免移动端串行等待过久
+    if (opt.fetchAll) {
+      return req(0, { Prefer: 'count=exact' }).then(function (first) {
+        var m = /\/(\d+)$/.exec(first.range || '');
+        var total = m ? Number(m[1]) : first.rows.length;
+        var reqs = [];
+        for (var off = pageSize; off < total; off += pageSize) reqs.push(req(off));
+        return Promise.all(reqs).then(function (rest) {
+          var all = first.rows.slice();
+          rest.forEach(function (x) { all = all.concat(x.rows); });
+          var batch = all.map(toZh);
+          return { results: batch, hasMore: false, nextCursor: String(batch.length) };
+        });
+      });
+    }
+    return req(offset).then(function (res) {
+      var batch = res.rows.map(toZh);
       return {
         results: batch,
         hasMore: batch.length >= pageSize,
